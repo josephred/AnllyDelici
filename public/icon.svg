@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 104">
+  <path d="M50.00 18.00Q62.16 10.60 69.00 23.09Q83.23 22.77 82.91 37.00Q95.40 43.84 88.00 56.00Q95.40 68.16 82.91 75.00Q83.23 89.23 69.00 88.91Q62.16 101.40 50.00 94.00Q37.84 101.40 31.00 88.91Q16.77 89.23 17.09 75.00Q4.60 68.16 12.00 56.00Q4.60 43.84 17.09 37.00Q16.77 22.77 31.00 23.09Q37.84 10.60 50.00 18.00Z" fill="#ffffff" stroke="#2c6e70" stroke-width="3"/>
+  <path d="M50.00 23.00Q60.35 17.36 66.50 27.42Q78.28 27.72 78.58 39.50Q88.64 45.65 83.00 56.00Q88.64 66.35 78.58 72.50Q78.28 84.28 66.50 84.58Q60.35 94.64 50.00 89.00Q39.65 94.64 33.50 84.58Q21.72 84.28 21.42 72.50Q11.36 66.35 17.00 56.00Q11.36 45.65 21.42 39.50Q21.72 27.72 33.50 27.42Q39.65 17.36 50.00 23.00Z" fill="#dcefec" stroke="#2c6e70" stroke-width="1" stroke-opacity=".45"/>
+  <g transform="translate(50 15)">
+    <path d="M-13 6c-7 0-9-9-3-11 1-6 9-8 13-4 3-4 11-3 12 2 7-1 9 9 2 12v5h-24z" fill="#fff" stroke="#3b2a22" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="-12" y="6" width="25" height="5" rx="1" fill="#fff" stroke="#3b2a22" stroke-width="2"/>
+  </g>
+  <g transform="translate(50 58)">
+    <path d="M-13 2h26l-4 17h-18z" fill="#e9b8bb" stroke="#a94a58" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M-6 3l1.5 15M0 3v15M6 3l-1.5 15" stroke="#a94a58" stroke-width="1.1" opacity=".7"/>
+    <path d="M-15 3c-3-6 3-11 7-9 1-7 8-9 12-5 6-2 11 4 8 9 4 2 3 6-1 6h-25c-3 0-3-1-1-1z" fill="#f6d2d4" stroke="#a94a58" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="0" cy="-12" r="3" fill="#a94a58"/>
+    <path d="M0-15c1-3 3-4 5-4" stroke="#2c6e70" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  </g></svg>

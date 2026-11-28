@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/* Fuentes autoalojadas (latín) con precarga en layout.tsx */
+@font-face {
+  font-family: "Playfair Display Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("/fonts/playfair-latin.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Playfair Display Variable";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("/fonts/playfair-latin-italic.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Manrope Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/manrope-latin.woff2") format("woff2-variations");
+}
+
+/* Paleta Anlli Delici: crema, beige, café suave, rosa pastel, dorado sutil
+   + turquesa y menta tomados del logo original (Recursos). */
+@theme {
+  --color-cream: #fbf6ef;
+  --color-ivory: #fffdf9;
+  --color-beige: #f1e6d6;
+  --color-sand: #e4d3bb;
+  --color-cocoa: #3b2a22;
+  --color-mocha: #6b4a3a;
+  --color-latte: #8c6a55;
+  --color-rose: #f3d6d6;
+  --color-blush: #e9b8bb;
+  --color-berry: #a94a58;
+  --color-gold: #b8925a;
+  --color-gold-deep: #85652f;
+  --color-teal: #2c6e70;
+  --color-teal-deep: #1f5153;
+  --color-mint: #dcefec;
+  --color-wa: #1a7f4b;
+  --color-wa-deep: #13633a;
+
+  --font-display: "Playfair Display Variable", "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope Variable", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --shadow-soft: 0 10px 40px -12px rgb(59 42 34 / 0.18);
+  --shadow-lift: 0 24px 60px -18px rgb(59 42 34 / 0.32);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-14px) rotate(var(--r, 0deg)); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(1.7); opacity: 0; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    overflow-x: clip;
+    background: var(--color-cream);
+    color: var(--color-cocoa);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--color-blush); color: var(--color-cocoa); }
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  img { max-width: 100%; height: auto; }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.22em] uppercase text-gold-deep;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-px w-8 bg-gold;
+  }
+  .h-section {
+    @apply font-display text-[2.1rem] leading-[1.1] sm:text-5xl lg:text-[3.4rem] text-cocoa;
+    letter-spacing: -0.01em;
+  }
+  .btn {
+    @apply relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-3 text-[0.95rem] font-semibold transition-[transform,box-shadow,background-color,color] duration-300 will-change-transform;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(0.98); }
+  .btn-primary { @apply bg-cocoa text-ivory shadow-soft hover:bg-mocha hover:shadow-lift; }
+  .btn-wa { @apply bg-wa text-white shadow-soft hover:bg-wa-deep hover:shadow-lift; }
+  .btn-ghost { @apply border border-cocoa/20 bg-ivory/70 text-cocoa backdrop-blur hover:border-cocoa/40 hover:bg-ivory; }
+  .btn-ig {
+    @apply text-white shadow-soft hover:shadow-lift;
+    background: linear-gradient(115deg, #8a3ab9 0%, #c13584 45%, #e1306c 70%, #c9701b 100%);
+  }
+  /* Brillo diagonal en hover */
+  .shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.8s ease;
+  }
+  .shine:hover::after { transform: translateX(120%); }
+
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  }
+  .field {
+    @apply w-full rounded-2xl border border-sand bg-ivory px-4 py-3 text-base text-cocoa placeholder:text-latte/70 transition focus:border-teal focus:outline-none focus:ring-4 focus:ring-teal/15;
+  }
+  .label { @apply mb-1.5 block text-sm font-semibold text-mocha; }
+}
+
+/* Entrada del hero con CSS puro: visible sin esperar JavaScript (mejor LCP). */
+.enter { animation: enter-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0s); }
+.enter-word { display: inline-block; animation: enter-word 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0s); }
+.enter-slide { animation: enter-slide 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0s); }
+@keyframes enter-slide { from { transform: translateY(18px); } }
+.enter-pop { animation: enter-pop 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0s); }
+@keyframes enter-up { from { opacity: 0; transform: translateY(24px); } }
+@keyframes enter-word { from { transform: translateY(105%); } }
+@keyframes enter-pop { from { opacity: 0; transform: translateY(40px) scale(0.95); } }
+
+/* Masonry con columnas CSS (ligero y sin JS) */
+.masonry { column-gap: 1rem; columns: 2; }
+@media (min-width: 768px) { .masonry { columns: 3; column-gap: 1.25rem; } }
+@media (min-width: 1200px) { .masonry { columns: 4; } }
+.masonry > * { break-inside: avoid; margin-bottom: 1rem; }
+@media (min-width: 768px) { .masonry > * { margin-bottom: 1.25rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
