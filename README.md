@@ -1,8 +1,8 @@
-# Anlli Delici · Sitio web
+# Anlly Delici · Sitio web
 
-Sitio de una sola página para **Anlli Delici – Banquetería & Pastelería** (Graneros).
+Sitio de una sola página para **Anlly Delici – Banquetería & Pastelería** (Graneros).
 Next.js 16 + React 19 + TypeScript + Tailwind CSS 4 + Framer Motion + GSAP + Lenis + Lucide.
-Se exporta como **sitio estático** (carpeta `out/`) listo para hosting **cPanel**.
+Se exporta como **sitio estático** (carpeta `out/`) y se publica en **Firebase Hosting**.
 
 ## Datos del negocio
 
@@ -13,26 +13,26 @@ Todo está centralizado en `src/lib/site.ts`:
 | WhatsApp / móvil | +56 9 8591 8272 |
 | Correo | anllybanqueteriaypasteleria@gmail.com |
 | Instagram | @anllybanqueteriaypasteleria |
-| Dominio | https://anllydelici.zya.me |
+| Sitio | https://anllydelici.web.app |
 | Horario | Mar–Sáb 12:00–20:30, Dom 12:00–16:00, Lun cerrado |
 | Dirección | Antonio Varas 15, Graneros |
 
-- `public/api/contacto.php` envía las cotizaciones a `$DESTINO` (el Gmail del negocio).
+- El formulario de cotización envía por **Web3Forms** (gratis, sin servidor): pega tu clave en
+  `web3formsKey` (`src/lib/site.ts`). Se crea en https://web3forms.com con el correo que recibirá las
+  cotizaciones. Mientras la clave esté vacía, "Enviar por correo" abre el correo del visitante.
+- `schedule` (`src/lib/site.ts`) alimenta el aviso "Abierto ahora" del hero y de Contacto, con la hora de Chile.
 - La sección de testimonios está desactivada (no hay reseñas aún). Para activarla: agrega reseñas reales en
   `testimonials` (`src/lib/data.ts`), pon `TESTIMONIALS_ARE_PLACEHOLDER = false` y vuelve a incluir
   `<Testimonials />` en `src/app/page.tsx` y el enlace "Experiencias" en Header y Footer.
 - Textos de "Sobre nosotros" (`src/components/About.tsx`) y los contadores (`stats` en `data.ts`) son editables.
-
-**Nota sobre el hosting gratuito (zya.me):** estos planes suelen bloquear la función `mail()` de PHP.
-Si "Enviar por correo" falla, el formulario ofrece abrir el correo del visitante y el botón
-"Enviar por WhatsApp" funciona siempre. En un plan cPanel pagado el envío por correo funciona sin cambios.
 
 ## Desarrollo
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run build      # optimiza fotos de /Recursos y genera /out
+npm run build      # genera /out (sitio estático)
+npm run images     # optimiza fotos de /Recursos y regenera icono y og.jpg
 npm run preview    # sirve /out localmente
 ```
 
@@ -41,28 +41,30 @@ recorta los textos sobreimpresos de Instagram sin tocar el producto, y genera We
 en `public/img/productos/`. También genera `icon.svg`, `apple-touch-icon.png` y `og.jpg`.
 Para agregar una foto: ponla en `Recursos/`, agrégala en `gallery` (`src/lib/data.ts`) y vuelve a construir.
 
-## Publicar en cPanel
+## Publicar en Firebase Hosting
 
-1. `npm run build` (o usa el archivo `anlli-delici-cpanel.zip` ya generado).
-2. En cPanel → **Administrador de archivos** → `public_html` → **Cargar** el zip → **Extraer**.
-   El contenido de `out/` (index.html, _next/, img/, api/, .htaccess…) debe quedar directamente en `public_html`.
-3. Activa "Mostrar archivos ocultos" para verificar que `.htaccess` quedó subido.
-4. Instala SSL (cPanel → SSL/TLS Status → AutoSSL) y descomenta el bloque "Forzar HTTPS" en `.htaccess`.
-5. Crea la cuenta de correo del dominio y prueba el formulario ("Enviar por correo").
-   El botón "Enviar por WhatsApp" funciona siempre, sin servidor.
-6. Registra el negocio en **Google Business Profile** con la misma dirección/teléfono (clave para SEO local)
-   y envía `https://tudominio/sitemap.xml` en Google Search Console.
+Una sola vez: `npm install -g firebase-tools` y `firebase login`. El proyecto ya está enlazado en
+`.firebaserc` (`anllydelici`).
+
+```bash
+npm run deploy     # = next build && firebase deploy --only hosting
+```
+
+El sitio queda en https://anllydelici.web.app. Para un dominio propio: Firebase Console → Hosting →
+Agregar dominio personalizado, y luego cambia `url` en `src/lib/site.ts`.
+
+Registra el negocio en **Google Business Profile** con la misma dirección y teléfono (clave para SEO local)
+y envía `https://anllydelici.web.app/sitemap.xml` en Google Search Console.
 
 ## Estructura
 
 ```
 src/app/            layout (SEO, Open Graph, Schema.org), página, robots, sitemap, 404
-src/components/     Header, Hero, Marquee, Services, Gallery, About, Testimonials,
-                    InstagramFeed, Contact, QuoteForm, Footer, WhatsAppFloat, Logo, motion helpers
+src/components/     Header, Hero, Marquee, Services, HowToOrder, Gallery, About, Testimonials,
+                    InstagramFeed, Contact, QuoteForm, OpenStatus, Footer, WhatsAppFloat, Logo, motion helpers
 src/lib/site.ts     datos de contacto
 src/lib/data.ts     servicios, galería, testimonios, contadores
 src/lib/quote.ts    sugerencias rápidas y preguntas adaptativas del formulario
-public/api/         contacto.php (envío por correo en cPanel)
 scripts/            optimización de imágenes y recursos de marca
 ```
 

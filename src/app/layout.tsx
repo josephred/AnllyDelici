@@ -5,13 +5,13 @@ import MotionProvider from "@/components/MotionProvider";
 import Analytics from "@/components/Analytics";
 import { services } from "@/lib/data";
 
-const title = "Anlli Delici | Pastelería, Tortas Personalizadas y Banquetería en Graneros";
+const title = "Anlly Delici | Pastelería, Tortas Personalizadas y Banquetería en Graneros";
 const description =
   "Pastelería artesanal, tortas personalizadas, comida al paso, coffee break, cócteles y banquetería para matrimonios, cumpleaños y eventos corporativos en Graneros, Región de O'Higgins. Cotiza por WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: title, template: "%s | Anlli Delici" },
+  title: { default: title, template: "%s | Anlly Delici" },
   description,
   keywords: [
     "pastelería Graneros",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "comida al paso Graneros",
     "empanadas Graneros",
     "banquetería matrimonios",
-    "Anlli Delici",
+    "Anlly Delici",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title,
     description,
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Anlli Delici · Banquetería & Pastelería" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Anlly Delici · Banquetería & Pastelería" }],
   },
   twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
   icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
@@ -61,7 +61,7 @@ const jsonLd = {
       "@type": ["Bakery", "FoodEstablishment"],
       "@id": `${site.url}/#negocio`,
       name: site.name,
-      alternateName: ["Anlly Delici", "Delici Anlly Román", "Anlly Banquetería"],
+      alternateName: ["Anlli Delici", "Delici Anlly Román", "Anlly Banquetería y Pastelería"],
       description,
       url: site.url,
       image: `${site.url}/og.jpg`,

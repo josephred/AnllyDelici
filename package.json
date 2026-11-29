@@ -1,12 +1,13 @@
 {
-  "name": "anlli-delici-web",
+  "name": "anlly-delici-web",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "images": "node scripts/optimize-images.mjs && node scripts/brand-assets.mjs",
-    "build": "npm run images && next build",
-    "preview": "npx serve out"
+    "build": "next build",
+    "preview": "npx serve out",
+    "deploy": "next build && firebase deploy --only hosting"
   },
   "dependencies": {
     "framer-motion": "^14.14.0",

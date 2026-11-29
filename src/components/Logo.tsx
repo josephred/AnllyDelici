@@ -65,7 +65,7 @@ export function Logo({ className = "", light = false }: { className?: string; li
       <LogoMark className="h-11 w-11 shrink-0 drop-shadow-sm sm:h-12 sm:w-12" />
       <span className="flex flex-col leading-none">
         <span className={`font-display text-[1.35rem] font-semibold tracking-tight sm:text-2xl ${light ? "text-ivory" : "text-cocoa"}`}>
-          Anlli <span className={light ? "text-blush" : "text-berry"}>Delici</span>
+          Anlly <span className={light ? "text-blush" : "text-berry"}>Delici</span>
         </span>
         <span className={`mt-1 text-[0.62rem] font-semibold tracking-[0.2em] uppercase ${light ? "text-sand" : "text-teal"}`}>
           Banquetería &amp; Pastelería

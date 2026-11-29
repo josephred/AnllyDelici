@@ -9,6 +9,7 @@ import { site, waLink, WA_DEFAULT } from "@/lib/site";
 
 const nav = [
   { href: "#servicios", label: "Servicios" },
+  { href: "#como-pedir", label: "Cómo pedir" },
   { href: "#galeria", label: "Galería" },
   { href: "#nosotros", label: "Nosotros" },
   { href: "#contacto", label: "Contacto" },

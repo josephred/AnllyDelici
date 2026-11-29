@@ -23,7 +23,7 @@
   src: url("/fonts/manrope-latin.woff2") format("woff2-variations");
 }
 
-/* Paleta Anlli Delici: crema, beige, café suave, rosa pastel, dorado sutil
+/* Paleta Anlly Delici: crema, beige, café suave, rosa pastel, dorado sutil
    + turquesa y menta tomados del logo original (Recursos). */
 @theme {
   --color-cream: #fbf6ef;

@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 import { loadGsap } from "@/lib/gsap";
-import { CalendarHeart, Clock, Truck } from "lucide-react";
+import { CalendarHeart, Truck } from "lucide-react";
+import OpenStatus from "./OpenStatus";
 import { LogoMark } from "./Logo";
 import { InstagramIcon, WhatsAppIcon } from "./icons";
 import { img, imgDims, srcSet } from "@/lib/data";
@@ -99,8 +100,8 @@ export default function Hero() {
             <li className="flex items-center gap-2">
               <Truck className="h-4 w-4 text-teal" aria-hidden /> Contamos con delivery
             </li>
-            <li className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-teal" aria-hidden /> Martes a domingo desde las 12:00
+            <li className="flex items-center gap-2 font-semibold text-cocoa">
+              <OpenStatus />
             </li>
           </ul>
         </div>

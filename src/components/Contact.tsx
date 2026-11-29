@@ -4,6 +4,7 @@ import { Clock, Mail, MapPin, Truck } from "lucide-react";
 import { Reveal, TextReveal } from "./motion";
 import { InstagramIcon, WhatsAppIcon } from "./icons";
 import QuoteForm from "./QuoteForm";
+import OpenStatus from "./OpenStatus";
 import { site, waLink, WA_DEFAULT } from "@/lib/site";
 
 const channels = [
@@ -98,6 +99,7 @@ export default function Contact() {
                 <p className="flex items-center gap-2 font-semibold text-cocoa">
                   <Clock className="h-4 w-4 text-teal" aria-hidden /> Horario
                 </p>
+                <OpenStatus className="mt-1.5 text-sm font-semibold text-cocoa" />
                 <dl className="mt-1.5 space-y-0.5 text-mocha">
                   {site.hours.map((h) => (
                     <div key={h.days} className="flex justify-between gap-3 text-[0.95rem]">

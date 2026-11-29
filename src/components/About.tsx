@@ -88,11 +88,11 @@ export default function About() {
             accentWords={["familiar", "boutique"]}
             className="h-section mt-4"
           />
-          <span id="nosotros-title" className="sr-only">Sobre Anlli Delici</span>
+          <span id="nosotros-title" className="sr-only">Sobre Anlly Delici</span>
           <Reveal delay={0.1}>
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-mocha">
               <p>
-                Anlli Delici nació del gusto por cocinar para los nuestros: tortas de cumpleaños, kuchen para la
+                Anlly Delici nació del gusto por cocinar para los nuestros: tortas de cumpleaños, kuchen para la
                 once y bandejas para compartir. Ese cariño hoy llega a cada pedido que sale de nuestro local en
                 Antonio Varas 15, Graneros.
               </p>

@@ -28,7 +28,7 @@ const mark = `
   </g>`;
 const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 104">${mark}</svg>`;
 await writeFile("public/icon.svg", iconSvg);
-await writeFile("public/logo-anlli-delici.svg", iconSvg);
+await writeFile("public/logo-anlly-delici.svg", iconSvg);
 
 const apple = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -6 116 116"><rect x="-8" y="-6" width="116" height="116" fill="#fbf6ef"/>${mark}</svg>`;
 await sharp(Buffer.from(apple)).resize(180, 180).png().toFile("public/apple-touch-icon.png");
@@ -42,7 +42,7 @@ const bg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <circle cx="1100" cy="-40" r="320" fill="#f3d6d6"/>
   <circle cx="-60" cy="640" r="260" fill="#dcefec"/>
   <svg x="70" y="70" width="130" height="135" viewBox="0 0 100 104">${mark}</svg>
-  <text x="70" y="300" font-family="Georgia, serif" font-size="78" fill="#3b2a22">Anlli <tspan fill="#a94a58" font-style="italic">Delici</tspan></text>
+  <text x="70" y="300" font-family="Georgia, serif" font-size="78" fill="#3b2a22">Anlly <tspan fill="#a94a58" font-style="italic">Delici</tspan></text>
   <text x="74" y="350" font-family="Arial, sans-serif" font-size="22" letter-spacing="5" fill="#2c6e70" font-weight="700">BANQUETERÍA &amp; PASTELERÍA</text>
   <text x="74" y="430" font-family="Georgia, serif" font-size="30" fill="#6b4a3a">Tortas personalizadas · Cócteles</text>
   <text x="74" y="472" font-family="Georgia, serif" font-size="30" fill="#6b4a3a">Coffee break · Eventos</text>

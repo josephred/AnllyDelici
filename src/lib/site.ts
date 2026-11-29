@@ -4,11 +4,11 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  name: "Anlli Delici",
-  legalName: "Anlli Delici · Banquetería & Pastelería",
+  name: "Anlly Delici",
+  legalName: "Anlly Delici · Banquetería & Pastelería",
   tagline: "Banquetería & Pastelería",
-  // Dominio del sitio (sin "/" al final).
-  url: "https://anllydelici.zya.me",
+  // Dominio del sitio (sin "/" al final). Cámbialo si conectas un dominio propio en Firebase.
+  url: "https://anllydelici.web.app",
 
   // WhatsApp y móvil. Formato internacional sin "+".
   whatsapp: "56985918272",
@@ -56,8 +56,28 @@ export const analytics = {
   bingVerification: "",
 };
 
+// ─────────────────────────────────────────────────────────────
+//  FORMULARIO DE COTIZACIÓN (Web3Forms, gratis)
+//  Crea la clave en https://web3forms.com con el correo que recibirá
+//  las cotizaciones y pégala aquí. Es pública: puede ir en el código.
+//  Si queda vacía, "Enviar por correo" abre el correo del visitante.
+// ─────────────────────────────────────────────────────────────
+export const web3formsKey = "";
+
+// Horario por día (0 = domingo … 6 = sábado), en minutos desde las 00:00.
+// Lo usa el aviso "Abierto ahora", calculado con la hora de Chile.
+export const schedule: Record<number, [number, number] | null> = {
+  0: [12 * 60, 16 * 60],
+  1: null,
+  2: [12 * 60, 20 * 60 + 30],
+  3: [12 * 60, 20 * 60 + 30],
+  4: [12 * 60, 20 * 60 + 30],
+  5: [12 * 60, 20 * 60 + 30],
+  6: [12 * 60, 20 * 60 + 30],
+};
+
 export const waLink = (text: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const WA_DEFAULT =
-  "¡Hola Anlli Delici! 👋 Quisiera hacer un pedido / cotización.";
+  "¡Hola Anlly Delici! 👋 Quisiera hacer un pedido / cotización.";

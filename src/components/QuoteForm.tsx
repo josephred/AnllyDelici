@@ -5,7 +5,7 @@ import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Check, Loader2, Mail, Send } from "lucide-react";
 import { WhatsAppIcon } from "./icons";
 import { buildMessage, suggestions, type Field, type Suggestion } from "@/lib/quote";
-import { site, waLink } from "@/lib/site";
+import { site, waLink, web3formsKey } from "@/lib/site";
 import { track } from "@/lib/analytics";
 
 type Status = { kind: "idle" | "sending" | "ok" | "error"; text?: string };
@@ -74,19 +74,47 @@ export default function QuoteForm() {
     setStatus({ kind: "ok", text: "¡Listo! Se abrió WhatsApp con tu mensaje. Solo presiona enviar." });
   };
 
+  // Envío por correo con Web3Forms (servicio gratuito, funciona en Firebase Hosting sin servidor).
   const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!validate()) return;
-    setStatus({ kind: "sending" });
     const fd = new FormData(e.currentTarget);
-    fd.set("mensaje", text());
-    fd.set("asunto", `Cotización web: ${sel?.label ?? "Consulta general"}`);
-    try {
-      const r = await fetch("/api/contacto.php", { method: "POST", body: fd });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.ok) throw new Error(j.error || "error");
-      track("quote_submit", { method: "email", option: sel?.label ?? "Consulta general" });
+    const option = sel?.label ?? "Consulta general";
+    const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Cotización web: ${option}`)}&body=${encodeURIComponent(text())}`;
+
+    // Honeypot: si un bot llenó el campo oculto, fingimos éxito sin enviar nada.
+    if (fd.get("website")) {
       setStatus({ kind: "ok", text: "¡Gracias! Recibimos tu solicitud y te responderemos muy pronto." });
+      return;
+    }
+    // Sin clave configurada: abre el correo del visitante con el mensaje listo.
+    if (!web3formsKey) {
+      window.location.href = mailto;
+      track("quote_submit", { method: "mailto", option });
+      setStatus({ kind: "ok", text: "Se abrió tu correo con la solicitud lista. Solo presiona enviar." });
+      return;
+    }
+
+    setStatus({ kind: "sending" });
+    try {
+      const r = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: web3formsKey,
+          subject: `Cotización web: ${option}`,
+          from_name: `${site.name} · sitio web`,
+          name: nombre,
+          email: email || undefined,
+          telefono: telefono,
+          servicio: option,
+          message: text(),
+        }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.success) throw new Error(j.message || "error");
+      track("quote_submit", { method: "email", option });
+      setStatus({ kind: "ok", text: "¡Gracias! Recibimos tu solicitud y te responderemos el mismo día." });
     } catch {
       setStatus({
         kind: "error",

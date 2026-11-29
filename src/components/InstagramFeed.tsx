@@ -41,7 +41,7 @@ export default function InstagramFeed() {
                 @{site.instagramUser}
               </a>
             </Reveal>
-            <span id="ig-title" className="sr-only">Instagram de Anlli Delici</span>
+            <span id="ig-title" className="sr-only">Instagram de Anlly Delici</span>
             <Reveal delay={0.1}>
               <p className="mt-4 max-w-lg text-lg text-mocha">
                 Novedades, tortas de la semana y los eventos que preparamos. ¡Te esperamos!

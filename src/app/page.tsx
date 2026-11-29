@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import Services from "@/components/Services";
+import HowToOrder from "@/components/HowToOrder";
 import Gallery from "@/components/Gallery";
 import About from "@/components/About";
 import InstagramFeed from "@/components/InstagramFeed";
@@ -19,6 +20,7 @@ export default function Home() {
         <Hero />
         <Marquee />
         <Services />
+        <HowToOrder />
         <Gallery />
         <About />
         <InstagramFeed />

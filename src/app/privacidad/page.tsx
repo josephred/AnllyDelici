@@ -37,8 +37,9 @@ export default function Privacidad() {
           <p className="mt-2">
             Si nos escribes, usamos tu nombre, teléfono, correo (opcional) y el detalle de tu pedido solo
             para responderte y preparar tu cotización. No vendemos ni compartimos esos datos. Si eliges
-            &quot;Enviar por WhatsApp&quot;, el mensaje se envía mediante WhatsApp (Meta) según sus propias
-            condiciones.
+            &quot;Enviar por correo&quot;, el formulario se entrega a nuestro correo mediante Web3Forms, un
+            servicio de envío de formularios. Si eliges &quot;Enviar por WhatsApp&quot;, el mensaje se envía
+            mediante WhatsApp (Meta) según sus propias condiciones.
           </p>
         </section>
 
