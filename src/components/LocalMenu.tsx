@@ -5,7 +5,7 @@ import { Reveal, TextReveal } from "./motion";
 import { WhatsAppIcon } from "./icons";
 import { img } from "@/lib/data";
 import { site, waLink } from "@/lib/site";
-import { almuerzosVisibles, cartaVisible, clp, menu, type ItemCarta } from "@/lib/menu";
+import { almuerzosVisibles, cartaVisible, clp, fotoDisponible, menu, type ItemCarta } from "@/lib/menu";
 
 function Price({ item }: { item: ItemCarta }) {
   if (item.variantes?.length) {
@@ -67,13 +67,15 @@ export default function LocalMenu() {
 
         {/* Almuerzos */}
         <ul className="mt-14 grid gap-5 md:grid-cols-2 lg:gap-6">
-          {almuerzos.map((a, i) => (
+          {almuerzos.map((a, i) => {
+            const foto = fotoDisponible(a.foto);
+            return (
             <Reveal as="li" key={a.titulo} delay={i * 0.1}>
               <article className="grain group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-cocoa p-6 text-ivory shadow-soft transition duration-500 hover:-translate-y-1.5 hover:shadow-lift sm:p-8">
-                {a.foto && (
+                {foto && (
                   <>
                     <img
-                      src={img(a.foto)}
+                      src={img(foto, 1200)}
                       alt=""
                       loading="lazy"
                       decoding="async"
@@ -132,7 +134,8 @@ export default function LocalMenu() {
                 </div>
               </article>
             </Reveal>
-          ))}
+            );
+          })}
         </ul>
 
         {/* Carta */}
@@ -146,18 +149,22 @@ export default function LocalMenu() {
             </div>
 
             <ul className="mt-8 grid gap-x-12 gap-y-6 lg:grid-cols-2">
-              {carta.map((item) => (
+              {carta.map((item) => {
+                const foto = fotoDisponible(item.foto);
+                // "Referencial" se controla con fotoReferencial en src/lib/menu.ts.
+                const referencial = item.fotoReferencial;
+                return (
                 <li key={item.nombre} className="group flex items-center gap-4 sm:items-center">
-                  {item.foto ? (
+                  {foto ? (
                     <span className="relative h-16 w-16 shrink-0 self-start overflow-hidden rounded-2xl ring-1 ring-sand/70 sm:h-[4.5rem] sm:w-[4.5rem]">
                       <img
-                        src={img(item.foto)}
-                        alt={item.fotoReferencial ? `${item.nombre} (foto referencial)` : item.nombre}
+                        src={img(foto)}
+                        alt={referencial ? `${item.nombre} (foto referencial)` : item.nombre}
                         loading="lazy"
                         decoding="async"
                         className="h-full w-full scale-110 object-cover transition-transform duration-700 group-hover:scale-125"
                       />
-                      {item.fotoReferencial && (
+                      {referencial && (
                         <span aria-hidden className="absolute inset-x-0 bottom-0 bg-cocoa/70 py-0.5 text-center text-[0.55rem] font-semibold tracking-wide text-ivory uppercase">
                           Referencial
                         </span>
@@ -180,7 +187,8 @@ export default function LocalMenu() {
                     {item.detalle && <p className="mt-0.5 text-[0.95rem] text-mocha">{item.detalle}</p>}
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ul>
 
             <p className="mt-8 border-t border-sand/60 pt-5 text-sm text-latte">

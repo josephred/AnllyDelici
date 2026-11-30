@@ -7,9 +7,14 @@
 //  • Para ocultar un producto sin borrarlo: disponible: false
 //  • Si un producto no tiene precio fijo, usa precio: null (muestra "Consultar").
 //  • Fotos: nombre de una foto de public/img/productos (sin "-640.webp").
-//    Para agregar una foto nueva: ponla en Recursos/, corre "npm run images"
-//    y escribe aquí su nombre. Sin foto, el producto se muestra igual.
+//    Puede ser una lista: se usa la primera que exista. Así cada plato ya
+//    espera su foto "carta-…": basta con poner el archivo en Recursos/
+//    (ej. CartaPapasDelici.png) y correr "npm run images". Mientras no
+//    exista, se usa la siguiente de la lista o la inicial del plato.
+//    Guía de fotos y nombres de archivo: Recursos/FOTOS-CARTA.md
 // ─────────────────────────────────────────────────────────────
+
+import imageDims from "./images.json";
 
 export type Almuerzo = {
   titulo: string;
@@ -18,7 +23,7 @@ export type Almuerzo = {
   /** Acompañamientos a elección (opcional). */
   agregados?: string[];
   incluye: string;
-  foto?: string;
+  foto?: string | string[];
   disponible?: boolean;
 };
 
@@ -29,7 +34,7 @@ export type ItemCarta = {
   precio: number | null;
   /** Tamaños o versiones con su propio precio (reemplaza a "precio" en pantalla). */
   variantes?: { nombre: string; precio: number }[];
-  foto?: string;
+  foto?: string | string[];
   /** true si la foto es parecida pero no exactamente el producto. */
   fotoReferencial?: boolean;
   disponible?: boolean;
@@ -51,6 +56,7 @@ export const menu = {
       precio: 7500,
       platos: ["Pechuga a la plancha", "Carne mechada", "Bistec de vacuno"],
       incluye: "Con agregado, ensalada y postre",
+      foto: "carta-almuerzo-casero",
     },
     {
       titulo: "Otros almuerzos",
@@ -58,6 +64,7 @@ export const menu = {
       platos: ["Guatitas a la jardinera", "Pollito al horno", "Pastel de choclo", "Chuleta a la plancha"],
       agregados: ["Arroz", "Puré", "Papas fritas", "Papas mayo"],
       incluye: "Con ensalada y postre",
+      foto: "carta-otros-almuerzos",
     },
   ] satisfies Almuerzo[] as Almuerzo[],
 
@@ -66,23 +73,27 @@ export const menu = {
       nombre: "Empanadas fritas",
       detalle: "De todos los rellenos, también solo queso",
       precio: 2500,
-      foto: "empanada-pino",
+      foto: ["carta-empanadas-fritas", "empanada-pino"],
       fotoReferencial: true,
     },
     {
       nombre: "Papas Delici Anlly",
       detalle: "Base de papas fritas + 3 agregados a elección",
       precio: 6900,
+      foto: "carta-papas-delici",
+      fotoReferencial: true,
     },
     {
       nombre: "Gohan e hipocalóricos",
       precio: 6500,
+      foto: "carta-gohan",
+      fotoReferencial: true,
     },
     {
       nombre: "Sándwich y completos",
       detalle: "Pregunta por la promo favorita",
       precio: null,
-      foto: "lomitos-coctel",
+      foto: ["carta-sandwich-completos", "lomitos-coctel"],
       fotoReferencial: true,
     },
     {
@@ -93,17 +104,21 @@ export const menu = {
         { nombre: "Normal", precio: 2000 },
         { nombre: "XL", precio: 3000 },
       ],
+      foto: "carta-mote-huesillo",
+      fotoReferencial: true,
     },
     {
       nombre: "Café de máquina + trozo de queque",
       precio: 2000,
-      foto: "quequito-chips",
+      foto: ["carta-cafe-queque", "quequito-chips"],
       fotoReferencial: true,
     },
     {
       nombre: "Pan de pascua casero",
       detalle: "Hecho en casa",
       precio: null,
+      foto: "carta-pan-de-pascua",
+      fotoReferencial: true,
     },
   ] satisfies ItemCarta[] as ItemCarta[],
 };
@@ -111,6 +126,11 @@ export const menu = {
 /** Formato chileno: 7500 → "$7.500". */
 export const clp = (n: number) =>
   new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 }).format(n);
+
+
+/** Devuelve la primera foto de la lista que exista en public/img/productos, o undefined. */
+export const fotoDisponible = (foto?: string | string[]) =>
+  (Array.isArray(foto) ? foto : foto ? [foto] : []).find((f) => f in (imageDims as Record<string, unknown>));
 
 export const almuerzosVisibles = () => menu.almuerzos.filter((a) => a.disponible !== false);
 export const cartaVisible = () => menu.carta.filter((i) => i.disponible !== false);

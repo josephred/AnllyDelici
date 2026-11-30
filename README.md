@@ -34,7 +34,9 @@ Todo está en `src/lib/menu.ts`. Cambia un número y el precio se actualiza en e
 - `precio: null` muestra "Consultar" (por ejemplo, promos que cambian).
 - `disponible: false` oculta un plato sin borrarlo.
 - `aviso: "Hoy todos los pastelitos en oferta"` muestra un aviso destacado; `""` lo oculta.
-- `foto`: nombre de una foto de `public/img/productos` (sin `-640.webp`). Sin foto, el plato se muestra con su inicial.
+- `foto`: nombre de una foto de `public/img/productos` (sin `-640.webp`), o una lista: se usa la primera que exista.
+  Cada plato ya espera su foto `Carta…` en `Recursos/`: guárdala con ese nombre, corre `npm run images` y aparece sola.
+  Nombres y textos para generarlas: [`Recursos/FOTOS-CARTA.md`](Recursos/FOTOS-CARTA.md). Sin foto, el plato se muestra con su inicial.
   `fotoReferencial: true` marca la foto como referencial cuando no es exactamente ese producto.
 
 Después de editar, vuelve a publicar con `npm run deploy`.

@@ -17,14 +17,14 @@ const slug = (s) =>
   s
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
-    .replace(/\.png$/i, "")
+    .replace(/\.(png|jpe?g|webp)$/i, "")
     .replace(/([a-z])([A-Z0-9])/g, "$1-$2")
     .toLowerCase();
 
 // Excluidas: afiches (capturas) y fotos con rostros de terceros.
 const EXCLUDE = [/^Captura/, /^TortaChocolatosaBiscocho/];
 const files = (await readdir(SRC)).filter(
-  (f) => /\.(png|jpe?g)$/i.test(f) && !EXCLUDE.some((r) => r.test(f))
+  (f) => /\.(png|jpe?g|webp)$/i.test(f) && !EXCLUDE.some((r) => r.test(f))
 );
 
 // Recorte (fracción de alto) para quitar los textos sobreimpresos de Instagram
