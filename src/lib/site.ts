@@ -62,7 +62,7 @@ export const analytics = {
 //  las cotizaciones y pégala aquí. Es pública: puede ir en el código.
 //  Si queda vacía, "Enviar por correo" abre el correo del visitante.
 // ─────────────────────────────────────────────────────────────
-export const web3formsKey = "";
+export const web3formsKey = "81e5845d-0106-4835-b283-9a71aee84cd0";
 
 // Horario por día (0 = domingo … 6 = sábado), en minutos desde las 00:00.
 // Lo usa el aviso "Abierto ahora", calculado con la hora de Chile.

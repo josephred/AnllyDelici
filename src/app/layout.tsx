@@ -100,7 +100,7 @@ const jsonLd = {
       },
       hasMenu: {
         "@type": "Menu",
-        name: "Almuerzos y carta del local",
+        name: "Almuerzos y la carta",
         hasMenuSection: [
           {
             "@type": "MenuSection",
@@ -114,7 +114,7 @@ const jsonLd = {
           },
           {
             "@type": "MenuSection",
-            name: "Carta del local",
+            name: "La carta",
             hasMenuItem: cartaVisible().map((i) => ({
               "@type": "MenuItem",
               name: i.nombre,

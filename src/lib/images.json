@@ -15,6 +15,42 @@
     "w": 640,
     "h": 676
   },
+  "carta-almuerzo-casero": {
+    "w": 640,
+    "h": 454
+  },
+  "carta-cafe-queque": {
+    "w": 640,
+    "h": 681
+  },
+  "carta-empanadas-fritas": {
+    "w": 640,
+    "h": 681
+  },
+  "carta-gohan": {
+    "w": 640,
+    "h": 681
+  },
+  "carta-mote-huesillo": {
+    "w": 640,
+    "h": 827
+  },
+  "carta-otros-almuerzos": {
+    "w": 640,
+    "h": 681
+  },
+  "carta-pan-de-pascua": {
+    "w": 640,
+    "h": 681
+  },
+  "carta-papas-delici": {
+    "w": 640,
+    "h": 681
+  },
+  "carta-sandwich-completos": {
+    "w": 640,
+    "h": 681
+  },
   "ceviche-coctel": {
     "w": 640,
     "h": 400

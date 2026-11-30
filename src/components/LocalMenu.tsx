@@ -49,7 +49,7 @@ export default function LocalMenu() {
             accentWords={["caseros"]}
             className="h-section mt-4"
           />
-          <span id="almuerzos-title" className="sr-only">Almuerzos y carta del local</span>
+          <span id="almuerzos-title" className="sr-only">Almuerzos y la carta</span>
           <Reveal delay={0.1}>
             <p className="mx-auto mt-5 max-w-xl text-lg text-mocha">
               Almuerzos de {menu.horarioAlmuerzo} en {site.address.street}, {site.address.city}. Ven a
@@ -140,9 +140,9 @@ export default function LocalMenu() {
 
         {/* Carta */}
         <Reveal delay={0.1} className="mt-6 lg:mt-8">
-          <div className="rounded-[1.75rem] bg-ivory p-6 shadow-soft ring-1 ring-sand/60 sm:p-8 lg:p-10">
+          <div id="carta" className="scroll-mt-24 rounded-[1.75rem] bg-ivory p-6 shadow-soft ring-1 ring-sand/60 sm:p-8 lg:p-10">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <h3 className="font-display text-3xl text-cocoa">La carta del local</h3>
+              <h3 className="font-display text-3xl text-cocoa">La carta</h3>
               <p className="flex items-center gap-1.5 text-sm text-latte">
                 <MapPin className="h-4 w-4 text-teal" aria-hidden /> Para servir o llevar
               </p>
