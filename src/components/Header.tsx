@@ -9,6 +9,7 @@ import { site, waLink, WA_DEFAULT } from "@/lib/site";
 
 const nav = [
   { href: "#servicios", label: "Servicios" },
+  { href: "#almuerzos", label: "Almuerzos" },
   { href: "#como-pedir", label: "Cómo pedir" },
   { href: "#galeria", label: "Galería" },
   { href: "#nosotros", label: "Nosotros" },
@@ -65,7 +66,7 @@ export default function Header() {
           <Logo />
         </a>
 
-        <nav aria-label="Principal" className="hidden lg:block">
+        <nav aria-label="Principal" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {nav.map((n) => (
               <li key={n.href}>
@@ -97,7 +98,7 @@ export default function Header() {
           <button
             ref={btnRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-cocoa/15 bg-ivory/80 text-cocoa lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-cocoa/15 bg-ivory/80 text-cocoa xl:hidden"
             aria-expanded={open}
             aria-controls="menu-movil"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
@@ -116,7 +117,7 @@ export default function Header() {
             role="dialog"
             aria-modal="true"
             aria-label="Menú"
-            className="fixed inset-x-0 top-0 -z-10 flex h-[100dvh] flex-col bg-cream px-6 pt-28 pb-10 lg:hidden"
+            className="fixed inset-x-0 top-0 -z-10 flex h-[100dvh] flex-col bg-cream px-6 pt-28 pb-10 xl:hidden"
             initial={{ clipPath: "circle(0% at 92% 5%)" }}
             animate={{ clipPath: "circle(150% at 92% 5%)" }}
             exit={{ clipPath: "circle(0% at 92% 5%)" }}

@@ -26,6 +26,19 @@ Todo está centralizado en `src/lib/site.ts`:
   `<Testimonials />` en `src/app/page.tsx` y el enlace "Experiencias" en Header y Footer.
 - Textos de "Sobre nosotros" (`src/components/About.tsx`) y los contadores (`stats` en `data.ts`) son editables.
 
+## Almuerzos y carta del local (precios)
+
+Todo está en `src/lib/menu.ts`. Cambia un número y el precio se actualiza en el sitio (y en los datos para Google):
+
+- Precio: solo el número, sin puntos ni `$` (`precio: 7500` se ve como **$7.500**).
+- `precio: null` muestra "Consultar" (por ejemplo, promos que cambian).
+- `disponible: false` oculta un plato sin borrarlo.
+- `aviso: "Hoy todos los pastelitos en oferta"` muestra un aviso destacado; `""` lo oculta.
+- `foto`: nombre de una foto de `public/img/productos` (sin `-640.webp`). Sin foto, el plato se muestra con su inicial.
+  `fotoReferencial: true` marca la foto como referencial cuando no es exactamente ese producto.
+
+Después de editar, vuelve a publicar con `npm run deploy`.
+
 ## Desarrollo
 
 ```bash
@@ -60,10 +73,11 @@ y envía `https://anllydelici.web.app/sitemap.xml` en Google Search Console.
 
 ```
 src/app/            layout (SEO, Open Graph, Schema.org), página, robots, sitemap, 404
-src/components/     Header, Hero, Marquee, Services, HowToOrder, Gallery, About, Testimonials,
+src/components/     Header, Hero, Marquee, Services, LocalMenu, HowToOrder, Gallery, About, Testimonials,
                     InstagramFeed, Contact, QuoteForm, OpenStatus, Footer, WhatsAppFloat, Logo, motion helpers
 src/lib/site.ts     datos de contacto
 src/lib/data.ts     servicios, galería, testimonios, contadores
+src/lib/menu.ts     almuerzos y carta del local con precios
 src/lib/quote.ts    sugerencias rápidas y preguntas adaptativas del formulario
 scripts/            optimización de imágenes y recursos de marca
 ```

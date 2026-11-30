@@ -4,6 +4,7 @@ import { analytics, site } from "@/lib/site";
 import MotionProvider from "@/components/MotionProvider";
 import Analytics from "@/components/Analytics";
 import { services } from "@/lib/data";
+import { almuerzosVisibles, cartaVisible } from "@/lib/menu";
 
 const title = "Anlly Delici | Pastelería, Tortas Personalizadas y Banquetería en Graneros";
 const description =
@@ -96,6 +97,32 @@ const jsonLd = {
           "@type": "Offer",
           itemOffered: { "@type": "Service", name: s.title, description: s.text },
         })),
+      },
+      hasMenu: {
+        "@type": "Menu",
+        name: "Almuerzos y carta del local",
+        hasMenuSection: [
+          {
+            "@type": "MenuSection",
+            name: "Almuerzos",
+            hasMenuItem: almuerzosVisibles().map((a) => ({
+              "@type": "MenuItem",
+              name: a.titulo,
+              description: `${a.platos.join(", ")}. ${a.incluye}.`,
+              offers: { "@type": "Offer", price: a.precio, priceCurrency: "CLP" },
+            })),
+          },
+          {
+            "@type": "MenuSection",
+            name: "Carta del local",
+            hasMenuItem: cartaVisible().map((i) => ({
+              "@type": "MenuItem",
+              name: i.nombre,
+              description: i.detalle,
+              ...(i.precio !== null ? { offers: { "@type": "Offer", price: i.precio, priceCurrency: "CLP" } } : {}),
+            })),
+          },
+        ],
       },
       potentialAction: {
         "@type": "OrderAction",

@@ -40,6 +40,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5">
             {[
               ["#servicios", "Servicios"],
+              ["#almuerzos", "Almuerzos"],
               ["#como-pedir", "Cómo pedir"],
               ["#galeria", "Galería"],
               ["#nosotros", "Nosotros"],
